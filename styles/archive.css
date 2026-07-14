@@ -1,0 +1,359 @@
+/* ===== GLOBAL ===== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #000;
+    color: #d9d9d9;
+    font-family: "Courier New", monospace;
+    height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+}
+
+
+/* faint vignette */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            circle at center,
+            transparent 20%,
+            rgba(0,0,0,0.45) 70%,
+            rgba(0,0,0,0.9) 100%
+        );
+
+    pointer-events: none;
+}
+
+
+/* scan lines */
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+
+    background:
+        repeating-linear-gradient(
+            180deg,
+            rgba(255,255,255,0.015),
+            rgba(255,255,255,0.015) 1px,
+            transparent 2px,
+            transparent 4px
+        );
+
+    animation: drift 10s linear infinite;
+    opacity: 0.35;
+
+    pointer-events: none;
+}
+
+
+@keyframes drift {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(40px);
+    }
+}
+
+
+
+/* ===== CONTAINER ===== */
+
+.container {
+
+    width: 630px;
+    min-height: 450px;
+
+    padding: 50px;
+
+    border: 1px solid #222;
+
+    background:
+        rgba(5,5,5,0.85);
+
+    box-shadow:
+        0 0 40px rgba(92,255,122,0.05),
+        inset 0 0 30px rgba(92,255,122,0.02);
+}
+
+
+
+/* ===== TITLE ===== */
+
+h1 {
+
+    text-align: center;
+
+    margin-bottom: 45px;
+
+    color: #5cff7a;
+
+    font-size: 36px;
+    font-weight: normal;
+
+    letter-spacing: 15px;
+
+    text-transform: uppercase;
+
+    text-shadow:
+        0 0 10px rgba(92,255,122,0.25);
+}
+
+
+
+/* ===== LABEL ===== */
+
+label {
+
+    display: block;
+
+    margin-bottom: 12px;
+
+    color: #66d97d;
+
+    font-size: 13px;
+
+    letter-spacing: 3px;
+
+    text-transform: uppercase;
+}
+
+
+
+/* ===== INPUT ===== */
+
+input[type="text"] {
+
+    width: 100%;
+
+    background: transparent;
+
+    border: none;
+
+    border-bottom:
+        1px solid #2f7a42;
+
+
+    color: #dfffe5;
+
+    font-size: 18px;
+
+    padding: 10px 0;
+
+    outline: none;
+
+    font-family: inherit;
+
+    letter-spacing: 1px;
+
+    transition: .3s;
+}
+
+
+input[type="text"]:focus {
+
+    border-bottom-color: #5cff7a;
+
+    box-shadow:
+        0 8px 18px -16px #5cff7a;
+}
+
+
+input::placeholder {
+
+    color: #3b6645;
+}
+
+
+
+/* ===== BUTTON ===== */
+
+button {
+
+    width: 100%;
+
+    margin-top: 30px;
+
+    padding: 12px;
+
+
+    background: transparent;
+
+    border:
+        1px solid #2f7a42;
+
+
+    color: #66d97d;
+
+
+    font-family: inherit;
+
+    font-size: 13px;
+
+    letter-spacing: 3px;
+
+    text-transform: uppercase;
+
+
+    cursor: pointer;
+
+    transition: .25s;
+}
+
+
+button:hover {
+
+    background:
+        rgba(92,255,122,0.08);
+
+
+    border-color:
+        #5cff7a;
+
+
+    color:
+        #8bff9f;
+
+
+    box-shadow:
+        0 0 15px rgba(92,255,122,0.15);
+}
+
+
+
+/* ===== OUTPUT ===== */
+
+#output {
+
+    margin-top: 40px;
+
+    min-height: 100px;
+
+    color: #c8ffd2;
+
+    font-size: 16px;
+
+    line-height: 1.8;
+
+    white-space: pre-wrap;
+
+    text-shadow:
+        0 0 5px rgba(92,255,122,0.15);
+
+    animation:
+        fadeIn 0.8s ease;
+}
+
+
+
+@keyframes fadeIn {
+
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+
+/* ===== CURSOR ===== */
+
+.cursor::after {
+
+    content: "_";
+
+    animation:
+        blink 1s infinite;
+}
+
+
+@keyframes blink {
+
+    50% {
+        opacity: 0;
+    }
+
+}
+
+
+
+/* ===== GLITCH ===== */
+
+.glitch {
+
+    animation:
+        glitch 3s infinite;
+}
+
+
+@keyframes glitch {
+
+    0%, 96%, 100% {
+
+        transform: translate(0);
+
+        opacity: 1;
+    }
+
+
+    97% {
+
+        transform:
+            translate(-1px,1px);
+    }
+
+
+    98% {
+
+        transform:
+            translate(2px,-1px);
+
+        opacity: 0.85;
+    }
+
+
+    99% {
+
+        transform:
+            translate(-2px,0);
+    }
+
+}
+
+#boot {
+
+    color: #5cff7a;
+
+    font-size: 15px;
+
+    line-height: 1.8;
+
+    min-height: 200px;
+
+    text-shadow:
+        0 0 8px rgba(92,255,122,0.3);
+
+}

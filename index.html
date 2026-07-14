@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="styles/archive.css">
+    <title>ACCESS TERMINAL</title>
+</head>
+<body>
+    <div class="container">
+
+        <pre id="boot"></pre>
+
+            <div id="login-area" style="display:none;">
+
+                <h1>ARCHIVE</h1>
+
+                <label for="password">PASSWORD</label>
+
+                <input
+                    id="password"
+                    type="text"
+                    placeholder="Enter password"
+                >
+
+                <button id="enter">ENTER</button>
+
+            </div>
+
+        <pre id="output"></pre>
+    
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.2.0/crypto-js.min.js"></script>
+    <script src="scripts/archive.js"></script>
+
+</body>
+</html>
