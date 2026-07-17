@@ -94,7 +94,6 @@ button.addEventListener("click", () => {
         ).toString(CryptoJS.enc.Utf8);
 
 
-        // Correct password found
         if (command && key) {
 
             found = true;
@@ -102,7 +101,6 @@ button.addEventListener("click", () => {
             loginArea.style.display = "none";
 
             output.textContent =
-output.textContent =
 `[ ACCESS GRANTED ]
 
 COMMAND:
